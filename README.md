@@ -1,56 +1,45 @@
-# Welcome to your Expo app 👋
+# Inventário de equipamentos por QR Code
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo Expo para cadastrar equipamentos, consultar fichas por QR Code e registrar anotações de manutenção. Os dados ficam somente no aparelho.
 
-## Get started
+## Iniciar
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Requisitos: Node.js e um celular com Expo Go compatível com SDK 58.
 
 ```bash
-npm run reset-project
+npm install
+npm start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+O comando equivalente é `npx expo start` (com espaço, sem hífen).
 
-### Other setup steps
+Abra o projeto no Expo Go. Autorize a câmera quando solicitado; a galeria é aberta ao adicionar uma foto. Para testar a leitura, imprima a etiqueta ou mostre o QR Code em outra tela.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Testar o fluxo
 
-## Learn more
+1. Cadastre um equipamento, escolha uma foto da galeria e salve.
+2. Feche e reabra o aplicativo e confira os dados e a foto.
+3. Abra a ficha, adicione uma anotação de manutenção e altere o estado.
+4. Exiba ou imprima a etiqueta e leia o QR Code com o scanner; a ficha deve abrir.
+5. Teste uma leitura inválida, uma busca sem resultados e a exclusão com confirmação.
 
-To learn more about developing your project with Expo, look at the following resources:
+O QR Code contém apenas o identificador do equipamento. Como não há sincronização, a leitura funciona no aparelho onde o cadastro foi criado. Ao desinstalar o app ou limpar seus dados, o inventário local é perdido. A impressão depende da disponibilidade de uma impressora configurada no aparelho.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Bibliotecas
 
-## Join the community
+- `expo-image-picker`: acesso à galeria.
+- `expo-camera`: leitura do QR Code.
+- `expo-print`: impressão da etiqueta.
+- `expo-file-system`: cópia persistente das imagens no armazenamento do aplicativo.
+- `expo-crypto`: geração de identificadores.
+- `@react-native-async-storage/async-storage`: persistência dos dados.
+- `react-native-qrcode-svg` e `react-native-svg`: geração visual do QR Code.
+- `phosphor-react-native`: ícones do menu.
 
-Join our community of developers creating universal apps.
+## Organização do código
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+As telas ficam em `src/app`, os componentes de interface em `src/interface` e as funções de leitura e gravação no AsyncStorage em `src/servicos/equipamentos.js`. As telas atualizam os dados ao receber foco, como no exemplo de caminhada.
+
+## Formatação
+
+Execute `npm run formatar` para formatar o código do aplicativo ou `npm run verificar-formatacao` para conferir a formatação.
